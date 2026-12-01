@@ -140,12 +140,12 @@ window.MilestoneVisuals = (() => {
     ctx.fillText(text, x, y);
   }
 
-  function drawPill(text, x, y, borderColor, pal, size = 9.5) {
+  function drawPill(text, x, y, borderColor, pal, size = 11.2) {
     ctx.font = `600 ${size}px "JetBrains Mono", monospace`;
     const metrics = ctx.measureText(text);
-    const padX = 9;
+    const padX = 10;
     const bw = Math.ceil(metrics.width + padX * 2);
-    const bh = size + 10;
+    const bh = size + 11;
 
     ctx.save();
     ctx.shadowColor = pal.pillShadow;
@@ -164,10 +164,10 @@ window.MilestoneVisuals = (() => {
   }
 
   function drawCaption(text, w, h, accent, pal) {
-    drawPill(text, w * 0.5, h - 19, accent, pal, 9.2);
+    drawPill(text, w * 0.5, h - 20, accent, pal, 10.6);
   }
 
-  function drawHub(x, y, r, color, text, pal, fontSize = 12) {
+  function drawHub(x, y, r, color, text, pal, fontSize = 13.5) {
     ctx.save();
     ctx.shadowColor = hexToRgba(color, 0.28);
     ctx.shadowBlur = 14;
@@ -203,7 +203,7 @@ window.MilestoneVisuals = (() => {
     ctx.fill();
 
     if (label) {
-      drawPill(label, x, y + r + 16, color, pal, 9.5);
+      drawPill(label, x, y + r + 18, color, pal, 11);
     }
   }
 
@@ -262,8 +262,8 @@ window.MilestoneVisuals = (() => {
       ctx.stroke();
     });
 
-    drawHub(cx, cy, 31, accent, "WWW", pal, 13);
-    pts.forEach((p) => drawPill(p.tag, p.x, p.y, p.col, pal, 9.8));
+    drawHub(cx, cy, 32, accent, "WWW", pal, 14.5);
+    pts.forEach((p) => drawPill(p.tag, p.x, p.y, p.col, pal, 11.2));
     drawCaption("CONOCIMIENTO ABIERTO · BANDA ANCHA", w, h, accent, pal);
   }
 
@@ -514,7 +514,7 @@ window.MilestoneVisuals = (() => {
           ctx.arc(x + cw / 2, y + ch / 2 - 10, 4.5, 0, Math.PI * 2);
           ctx.fill();
         }
-        drawLabel(roles[idx], x + cw / 2, y + ch - 13, pal.pillText, 9.2);
+        drawLabel(roles[idx], x + cw / 2, y + ch - 14, pal.pillText, 10.6);
       }
     }
     drawCaption("CONECTIVIDAD COMO INFRAESTRUCTURA VITAL", w, h, accent, pal);
@@ -542,7 +542,7 @@ window.MilestoneVisuals = (() => {
     tokens.forEach((tk, i) => {
       const x = w * (0.14 + i * 0.18) + mx * 0.18;
       const y = cy + Math.sin(t * 2 + i * 1.15) * 48;
-      drawPill(tk, x, y, pal.swatches[i % pal.swatches.length], pal, 9.5);
+      drawPill(tk, x, y, pal.swatches[i % pal.swatches.length], pal, 11);
     });
 
     drawCaption("INTELIGENCIA ARTIFICIAL GENERATIVA Y CO-CREACIÓN", w, h, accent, pal);

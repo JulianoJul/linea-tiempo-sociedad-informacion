@@ -94,6 +94,7 @@
 
   function selectEvent(index) {
     currentIndex = Math.max(0, Math.min(events.length - 1, index));
+    currentPillar = "sociedad";
     const evt = events[currentIndex];
 
     updateAccentVars(evt);

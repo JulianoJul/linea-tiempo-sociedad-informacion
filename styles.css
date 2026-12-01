@@ -119,7 +119,7 @@ html, body {
 
 .brand-text h1 {
   font-family: var(--font-display);
-  font-size: 1.08rem;
+  font-size: 1.24rem;
   font-weight: 700;
   color: var(--text);
   display: flex;
@@ -129,15 +129,15 @@ html, body {
 }
 
 .brand-text p {
-  font-size: 0.78rem;
+  font-size: 0.92rem;
   color: var(--text-muted);
 }
 
 .period-pill {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.84rem;
   font-weight: 600;
-  padding: 2px 9px;
+  padding: 3px 10px;
   border-radius: 999px;
   background: var(--accent-soft);
   color: var(--accent);
@@ -152,11 +152,11 @@ html, body {
 }
 
 .team-list {
-  font-size: 0.79rem;
+  font-size: 0.9rem;
   color: var(--text-soft);
   background: var(--bg-card);
   border: 1px solid var(--border);
-  padding: 6px 13px;
+  padding: 7px 14px;
   border-radius: 999px;
 }
 
@@ -175,9 +175,9 @@ html, body {
   background: var(--bg-card);
   color: var(--text-soft);
   font-family: var(--font-body);
-  font-size: 0.78rem;
+  font-size: 0.88rem;
   font-weight: 600;
-  padding: 6px 12px;
+  padding: 7px 13px;
   border-radius: 999px;
   cursor: pointer;
   transition: all 0.2s ease;
@@ -310,7 +310,7 @@ html, body {
 
 .rail-year {
   font-family: var(--font-mono);
-  font-size: 0.76rem;
+  font-size: 0.88rem;
   font-weight: 600;
   white-space: nowrap;
 }
@@ -352,11 +352,11 @@ html, body {
 
 .era-badge {
   font-family: var(--font-mono);
-  font-size: 0.74rem;
+  font-size: 0.84rem;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  padding: 4px 10px;
+  padding: 4px 11px;
   border-radius: 999px;
   background: var(--accent-soft);
   color: var(--accent);
@@ -365,7 +365,7 @@ html, body {
 
 .year-chip {
   font-family: var(--font-display);
-  font-size: 1.1rem;
+  font-size: 1.25rem;
   font-weight: 700;
   color: var(--text);
 }
@@ -400,14 +400,14 @@ html, body {
 
 .metric-value {
   font-family: var(--font-display);
-  font-size: 1.35rem;
+  font-size: 1.55rem;
   font-weight: 700;
   color: var(--accent);
   white-space: nowrap;
 }
 
 .metric-label {
-  font-size: 0.84rem;
+  font-size: 0.98rem;
   color: var(--text-soft);
   font-weight: 500;
 }
@@ -421,7 +421,7 @@ html, body {
 }
 
 .era-name {
-  font-size: 0.78rem;
+  font-size: 0.9rem;
   font-weight: 700;
   color: var(--accent);
   letter-spacing: 0.04em;
@@ -430,13 +430,13 @@ html, body {
 
 .step-counter {
   font-family: var(--font-mono);
-  font-size: 0.8rem;
+  font-size: 0.92rem;
   color: var(--text-muted);
 }
 
 .event-title {
   font-family: var(--font-display);
-  font-size: 1.85rem;
+  font-size: 2.15rem;
   font-weight: 700;
   line-height: 1.15;
   color: var(--text);
@@ -444,7 +444,7 @@ html, body {
 }
 
 .event-summary {
-  font-size: 0.96rem;
+  font-size: 1.1rem;
   color: var(--text-soft);
   margin-bottom: 16px;
 }
@@ -470,9 +470,9 @@ html, body {
   background: transparent;
   color: var(--text-muted);
   font-family: var(--font-body);
-  font-size: 0.82rem;
+  font-size: 0.95rem;
   font-weight: 600;
-  padding: 10px 8px;
+  padding: 11px 8px;
   cursor: pointer;
   border-bottom: 2.5px solid transparent;
   transition: all 0.2s ease;
@@ -489,16 +489,16 @@ html, body {
 }
 
 .pillar-panel {
-  padding: 13px 15px;
-  font-size: 0.9rem;
+  padding: 14px 16px;
+  font-size: 1.05rem;
   color: var(--text-soft);
-  min-height: 62px;
+  min-height: 68px;
 }
 
 /* Alcances clave */
 .alcances-section h3 {
   font-family: var(--font-display);
-  font-size: 0.84rem;
+  font-size: 0.94rem;
   text-transform: uppercase;
   letter-spacing: 0.05em;
   color: var(--text-muted);
@@ -509,7 +509,7 @@ html, body {
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 7px;
+  gap: 8px;
   margin-bottom: 15px;
 }
 
@@ -517,9 +517,9 @@ html, body {
   display: flex;
   align-items: baseline;
   gap: 10px;
-  font-size: 0.88rem;
+  font-size: 1.02rem;
   color: var(--text-soft);
-  padding: 8px 12px;
+  padding: 9px 13px;
   border-radius: var(--radius-sm);
   background: var(--bg-item);
   border: 1px solid var(--border);
@@ -528,17 +528,17 @@ html, body {
 
 .alcance-label {
   font-family: var(--font-mono);
-  font-size: 0.76rem;
+  font-size: 0.88rem;
   font-weight: 700;
   color: var(--accent);
   flex-shrink: 0;
-  min-width: 68px;
+  min-width: 82px;
 }
 
 /* Caja destacada de Beneficio e impacto */
 .beneficio-box {
   margin-top: auto;
-  padding: 12px 15px;
+  padding: 13px 16px;
   border-radius: var(--radius-md);
   background: var(--accent-soft);
   border: 1px solid var(--accent-border);
@@ -547,16 +547,16 @@ html, body {
 .beneficio-tag {
   display: inline-block;
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.82rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.05em;
   color: var(--accent);
-  margin-bottom: 3px;
+  margin-bottom: 4px;
 }
 
 .beneficio-box p {
-  font-size: 0.9rem;
+  font-size: 1.05rem;
   font-weight: 500;
   color: var(--text);
 }
@@ -579,10 +579,10 @@ html, body {
     padding: 16px;
   }
   .event-title {
-    font-size: 1.48rem;
+    font-size: 1.7rem;
   }
   .team-list {
-    font-size: 0.74rem;
+    font-size: 0.84rem;
     border-radius: 12px;
   }
 }
