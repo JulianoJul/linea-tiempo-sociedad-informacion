@@ -1,8 +1,7 @@
 /**
  * Datos de la Línea de Tiempo Interactiva — Grupo 4 (2000 – Actualidad)
- * Tema: La evolución de la sociedad de la Información:
- *       la sociedad postindustrial a la sociedad digital,
- *       la información en el tiempo y la revolución informática.
+ * Paleta: Gruvbox (tema claro predeterminado + soporte tema oscuro)
+ * Texto conciso y puntual (Alcances + Beneficio) diseñado para acompañarse con narración.
  */
 
 window.TIMELINE_EVENTS = [
@@ -10,234 +9,216 @@ window.TIMELINE_EVENTS = [
     id: "y2000",
     year: "2000–2003",
     shortYear: "2000",
-    era: "De la Web inicial al conocimiento abierto",
-    accent: "#38bdf8",
-    title: "Banda Ancha y Masificación de Internet",
-    subtitle: "Del legado de ARPANET y HTTP al acceso global del siglo XXI",
-    visualType: "knowledge",
+    era: "Conocimiento abierto",
+    accentLight: "#076678",
+    accentDark: "#83a598",
+    title: "Banda Ancha y Acceso Global",
     summary:
-      "Heredando los cimientos de la revolución informática (ARPANET, HTML, el protocolo HTTP y la World Wide Web), el inicio del siglo XXI marca el paso de la sociedad postindustrial a la sociedad de la información: llega la banda ancha, los buscadores organizan el saber y nace Wikipedia (2001).",
+      "Tras ARPANET y el protocolo HTTP, la banda ancha y Wikipedia abren el conocimiento a hogares y pequeñas empresas.",
     pillars: {
-      sociedad:
-        "Internet deja de ser exclusivo de corporaciones, gobiernos y universidades para integrarse en hogares y pequeñas empresas.",
-      informacion:
-        "La información se consulta al instante y comienza a construirse de forma colaborativa y abierta a escala mundial.",
-      tecnologia:
-        "Expansión de banda ancha (ADSL/cable), Wi-Fi doméstico, protocolo HTTP/1.1, Google y enciclopedias colaborativas."
+      sociedad: "Internet deja de ser solo corporativo o académico y llega a la vida cotidiana.",
+      informacion: "El saber pasa de enciclopedias impresas a plataformas abiertas y colaborativas.",
+      tecnologia: "Banda ancha (ADSL/cable), Wi-Fi doméstico, Google, Wikipedia y VoIP."
     },
-    highlights: [
-      { label: "2000", text: "Consolidación de la banda ancha y expansión del comercio electrónico." },
-      { label: "2001", text: "Nace Wikipedia: el conocimiento se vuelve abierto y participativo." },
-      { label: "2003", text: "Surgen LinkedIn y Skype, impulsando redes profesionales y comunicación por Internet." }
+    alcances: [
+      { label: "2000", text: "Expansión de banda ancha residencial y comercio electrónico." },
+      { label: "2001", text: "Nace Wikipedia: conocimiento libre construido entre todos." },
+      { label: "2003", text: "LinkedIn y Skype impulsan redes profesionales y voz por Internet." }
     ],
-    metric: { value: "361 M → 778 M", label: "Usuarios de Internet entre 2000 y 2003" }
+    beneficio: "Democratizó el acceso rápido a la información desde cualquier hogar o universidad.",
+    metric: { value: "361 M → 778 M", label: "Usuarios conectados (2000–2003)" },
+    visualType: "knowledge"
   },
   {
     id: "y2004",
     year: "2004–2006",
     shortYear: "2004",
     era: "Web 2.0 y Multimedia",
-    accent: "#818cf8",
-    title: "La Web 2.0 y las Redes Sociales",
-    subtitle: "El usuario pasa de solo consumir páginas web a crear contenido",
-    visualType: "social",
+    accentLight: "#8f3f71",
+    accentDark: "#d3869b",
+    title: "Web 2.0 y Redes Sociales",
     summary:
-      "La Web evoluciona de documentos estáticos en HTML a plataformas dinámicas y participativas. Con Facebook (2004), YouTube (2005) y Twitter (2006), la información se vuelve social, multimedia y en tiempo real.",
+      "La Web evoluciona de páginas HTML estáticas a espacios participativos donde el usuario crea contenido multimedia.",
     pillars: {
-      sociedad:
-        "Nacen las comunidades digitales globales y el usuario 'prosumidor' que produce, comparte y debate información.",
-      informacion:
-        "El formato multimedia (video, audio, imagen y texto interactivo) reemplaza la lectura pasiva tradicional.",
-      tecnologia:
-        "Web dinámica (AJAX), streaming de video masivo, blogs y plataformas colaborativas nacidas en entornos universitarios."
+      sociedad: "Surgen comunidades globales y el usuario prosumidor que crea y debate.",
+      informacion: "Video, audio e imágenes en tiempo real reemplazan la lectura pasiva.",
+      tecnologia: "Web dinámica, streaming masivo de video y plataformas sociales universitarias."
     },
-    highlights: [
-      { label: "2004", text: "Nace Facebook en un campus universitario, conectando estudiantes y luego al mundo." },
-      { label: "2005", text: "YouTube revoluciona la transferencia y difusión de video por Internet." },
+    alcances: [
+      { label: "2004", text: "Facebook nace en un campus universitario y conecta a millones." },
+      { label: "2005", text: "YouTube populariza la creación y difusión de video en línea." },
       { label: "2006", text: "Twitter inaugura el flujo informativo inmediato en tiempo real." }
     ],
-    metric: { value: "1.100 M", label: "Personas conectadas al inicio de la era social" }
+    beneficio: "Dio voz global a cualquier ciudadano para comunicar, colaborar y compartir ideas.",
+    metric: { value: "1.100 M", label: "Personas en la era social y multimedia" },
+    visualType: "social"
   },
   {
     id: "y2007",
     year: "2007–2008",
     shortYear: "2007",
-    era: "Revolución Móvil",
-    accent: "#2dd4bf",
-    title: "Smartphones e Internet en el Bolsillo",
-    subtitle: "La informática sale del escritorio y se vuelve ubicua",
-    visualType: "mobile",
+    era: "Revolución móvil",
+    accentLight: "#427b58",
+    accentDark: "#8ec07c",
+    title: "Smartphones e Internet Móvil",
     summary:
-      "El lanzamiento del iPhone (2007) y Android (2008), junto a las tiendas de aplicaciones y las redes 3G, convierte al teléfono en un ordenador personal portátil. La sociedad digital comienza a vivir conectada las 24 horas.",
+      "Con iPhone y Android la informática sale del escritorio y se vuelve un ordenador portátil siempre conectado.",
     pillars: {
-      sociedad:
-        "Cambia radicalmente la vida cotidiana: comunicación instantánea, mapas y acceso al conocimiento desde cualquier lugar.",
-      informacion:
-        "Información inmediata, geolocalizada y consumida mediante aplicaciones móviles especializadas.",
-      tecnologia:
-        "Pantallas táctiles, sistemas operativos móviles, ecosistemas de apps y redes celulares 3G."
+      sociedad: "Comunicación instantánea, mapas y servicios digitales disponibles 24/7.",
+      informacion: "Datos inmediatos, geolocalizados y adaptados a aplicaciones móviles.",
+      tecnologia: "Pantallas táctiles, iOS, Android, tiendas de apps y redes móviles 3G."
     },
-    highlights: [
-      { label: "2007", text: "Apple presenta el primer iPhone integrando telefonía, multimedia y web móvil." },
-      { label: "2008", text: "Lanzamiento de Android, App Store y Google Play: explosión del software móvil." },
-      { label: "Impacto", text: "Los ordenadores pasan de ocupar habitaciones en los años 50 a caber en la mano." }
+    alcances: [
+      { label: "2007", text: "Primer iPhone: telefonía, multimedia y navegador web en un dispositivo." },
+      { label: "2008", text: "Despegue de Android, App Store y Google Play." },
+      { label: "Salto", text: "De ordenadores gigantes en los 50 a potencia de cómputo en el bolsillo." }
     ],
-    metric: { value: "1.570 M", label: "Usuarios conectados; despega el tráfico móvil" }
+    beneficio: "Hizo la conectividad portátil y accesible en cualquier momento y lugar.",
+    metric: { value: "1.570 M", label: "Usuarios conectados; auge del tráfico móvil" },
+    visualType: "mobile"
   },
   {
     id: "y2009",
     year: "2009–2011",
     shortYear: "2010",
-    era: "Computación en la Nube y Big Data",
-    accent: "#60a5fa",
-    title: "Cloud Computing, 4G y Economía de Datos",
-    subtitle: "La información migra a centros de datos globales accesibles bajo demanda",
-    visualType: "cloud",
+    era: "Nube y Big Data",
+    accentLight: "#af3a03",
+    accentDark: "#fe8019",
+    title: "Cloud Computing, 4G y Datos",
     summary:
-      "La transferencia de datos por Internet alcanza escala masiva con la computación en la nube y las redes 4G LTE. Empresas, universidades y profesionales almacenan, colaboran y analizan enormes volúmenes de datos (Big Data) sin depender de un solo equipo.",
+      "La información escala hacia centros de datos en la nube con redes 4G y análisis masivo de datos.",
     pillars: {
-      sociedad:
-        "Pequeñas empresas y profesionales compiten en el mercado global gracias a herramientas accesibles en la nube.",
-      informacion:
-        "Los datos digitales crecen exponencialmente y se convierten en el recurso central para la toma de decisiones.",
-      tecnologia:
-        "Servicios Cloud (AWS, Azure, Google Cloud), redes 4G LTE, mensajería móvil (WhatsApp) y estándar HTML5."
+      sociedad: "Emprendedores y pymes compiten globalmente sin costosos servidores propios.",
+      informacion: "Los datos digitales se analizan a gran escala para tomar decisiones.",
+      tecnologia: "Computación en la nube (SaaS), 4G LTE, WhatsApp y estándar HTML5."
     },
-    highlights: [
-      { label: "2009", text: "Nace WhatsApp y comienza el despliegue comercial de redes 4G LTE." },
-      { label: "2010", text: "Adopción empresarial masiva del almacenamiento y software en la nube (SaaS)." },
-      { label: "2011", text: "El Big Data impulsa la analítica avanzada en ciencia, comercio y salud." }
+    alcances: [
+      { label: "2009", text: "Nace WhatsApp y despegan las redes comerciales 4G LTE." },
+      { label: "2010", text: "Adopción masiva del almacenamiento y trabajo colaborativo en la nube." },
+      { label: "2011", text: "El Big Data impulsa la analítica en salud, ciencia y negocios." }
     ],
-    metric: { value: "2.200 M", label: "Casi un tercio de la población mundial conectada" }
+    beneficio: "Redujo costos tecnológicos y permitió colaborar en tiempo real desde la nube.",
+    metric: { value: "2.200 M", label: "Casi un tercio del planeta conectado" },
+    visualType: "cloud"
   },
   {
     id: "y2012",
     year: "2012–2015",
     shortYear: "2013",
-    era: "Internet de las Cosas y Entornos Inmersivos",
-    accent: "#c084fc",
-    title: "Objetos Conectados y Economía Digital",
-    subtitle: "De conectar personas a conectar sensores, industrias y espacios virtuales",
-    visualType: "vr_iot",
+    era: "IoT y Economía Digital",
+    accentLight: "#79740e",
+    accentDark: "#b8bb26",
+    title: "Objetos Conectados (IoT)",
     summary:
-      "Internet se extiende a relojes inteligentes, hogares, vehículos y sensores industriales (IoT). Al mismo tiempo, se consolidan el comercio digital, las plataformas colaborativas y el renacimiento de la Realidad Virtual y Aumentada.",
+      "Internet enlaza relojes, hogares, sensores e industrias mientras se consolidan el comercio y los pagos digitales.",
     pillars: {
-      sociedad:
-        "Nuevos modelos de trabajo, consumo y movilidad basados en plataformas digitales e hiperconectividad.",
-      informacion:
-        "Datos capturados de forma continua por sensores físicos y presentados en interfaces interactivas y multimedia.",
-      tecnologia:
-        "Internet de las Cosas (IoT), wearables, pagos electrónicos, HTTPS generalizado y visores VR/AR modernos."
+      sociedad: "Nuevos modelos de consumo, movilidad y servicios mediante plataformas digitales.",
+      informacion: "Sensores físicos generan datos continuos en tiempo real.",
+      tecnologia: "Internet de las Cosas (IoT), wearables, pagos digitales y cifrado HTTPS."
     },
-    highlights: [
-      { label: "2012–2014", text: "Renacimiento de la Realidad Virtual moderna y gráficos 3D en la Web." },
-      { label: "2013–2015", text: "Expansión del IoT: domótica, relojes inteligentes y automatización conectada." },
-      { label: "Seguridad", text: "Masificación de HTTPS para proteger la transferencia de datos en Internet." }
+    alcances: [
+      { label: "IoT", text: "Relojes inteligentes, domótica y sensores industriales conectados." },
+      { label: "Seguridad", text: "Masificación de HTTPS para proteger transferencias de datos." },
+      { label: "Inmersión", text: "Renacimiento de la Realidad Virtual y gráficos interactivos web." }
     ],
-    metric: { value: "3.200 M", label: "Usuarios en línea + miles de millones de sensores IoT" }
+    beneficio: "Automatizó procesos cotidianos e hizo más seguras las operaciones en línea.",
+    metric: { value: "3.200 M", label: "Usuarios + miles de millones de sensores" },
+    visualType: "vr_iot"
   },
   {
     id: "y2016",
     year: "2016–2019",
     shortYear: "2017",
-    era: "Algoritmos, Deep Learning y 5G",
-    accent: "#f472b6",
-    title: "Inteligencia Artificial Aplicada y 5G",
-    subtitle: "La sociedad algorítmica y los nuevos debates éticos de la información",
-    visualType: "ai_algo",
+    era: "Algoritmos, IA y 5G",
+    accentLight: "#9d0006",
+    accentDark: "#fb4934",
+    title: "Deep Learning y Redes 5G",
     summary:
-      "El aprendizaje profundo alcanza hitos clave como AlphaGo (2016) y la arquitectura Transformer (2017). Llegan las primeras redes 5G, mientras la sociedad debate la privacidad de datos, el impacto de los algoritmos y la desinformación.",
+      "El aprendizaje profundo logra avances históricos y los algoritmos personalizan la información a escala masiva.",
     pillars: {
-      sociedad:
-        "Más de la mitad de la humanidad está en línea; surgen leyes de privacidad digital (GDPR) y educación mediática.",
-      informacion:
-        "Los algoritmos personalizan el acceso a la información: el reto pasa de encontrar datos a verificar su veracidad.",
-      tecnologia:
-        "Deep Learning, arquitectura Transformer (2017), asistentes de voz inteligentes y despliegue inicial de 5G."
+      sociedad: "Más de la mitad del mundo en línea; nacen leyes de privacidad como GDPR.",
+      informacion: "El reto pasa de encontrar datos a verificar su veracidad ante algoritmos.",
+      tecnologia: "Deep Learning, arquitectura Transformer (2017), asistentes de voz y 5G."
     },
-    highlights: [
-      { label: "2016", text: "AlphaGo marca un hito histórico en inteligencia artificial y aprendizaje profundo." },
-      { label: "2017", text: "Publicación de la arquitectura Transformer, base de los modelos de lenguaje actuales." },
-      { label: "2018–2019", text: "Regulación de protección de datos (GDPR) y primeras redes comerciales 5G." }
+    alcances: [
+      { label: "2016", text: "AlphaGo demuestra el avance del aprendizaje profundo." },
+      { label: "2017", text: "Se publica la arquitectura Transformer, base de la IA actual." },
+      { label: "2018–19", text: "Entra en vigor el GDPR y arrancan las primeras redes 5G." }
     ],
-    metric: { value: "4.100 M", label: "Más del 50% de la población mundial conectada" }
+    beneficio: "Impulsó diagnósticos, traducciones y conectividad de ultra baja latencia.",
+    metric: { value: "4.100 M", label: "Más del 50% de la humanidad conectada" },
+    visualType: "ai_algo"
   },
   {
     id: "y2020",
     year: "2020–2021",
     shortYear: "2020",
-    era: "Hiperdigitalización Global",
-    accent: "#fb923c",
-    title: "Teletrabajo, Educación Virtual y Telemedicina",
-    subtitle: "La sociedad digital se convierte en infraestructura esencial",
-    visualType: "hyperdigital",
+    era: "Hiperdigitalización",
+    accentLight: "#b57614",
+    accentDark: "#fabd2f",
+    title: "Teletrabajo y Educación Virtual",
     summary:
-      "La pandemia de COVID-19 acelera una década de transformación digital en pocos meses. Universidades, empresas, hospitales y comercios operan en línea, confirmando que Internet es vital para la continuidad social.",
+      "La pandemia acelera años de transformación digital y convierte a Internet en infraestructura esencial.",
     pillars: {
-      sociedad:
-        "Consolidación del trabajo remoto y la educación virtual; se vuelve urgente cerrar la brecha digital.",
-      informacion:
-        "Colaboración en tiempo real mediante videoconferencia, aulas virtuales e intercambio científico global.",
-      tecnologia:
-        "Plataformas de videoconferencia, entornos educativos (LMS), banca digital, telemedicina y ciberseguridad."
+      sociedad: "Trabajo remoto y clases virtuales se vuelven cotidianos; urge cerrar la brecha digital.",
+      informacion: "Videoconferencias, aulas virtuales e intercambio científico inmediato.",
+      tecnologia: "Plataformas LMS, videoconferencia masiva, telemedicina y banca digital."
     },
-    highlights: [
-      { label: "Educación", text: "Universidades y escuelas sostienen la enseñanza a distancia a través de la red." },
-      { label: "Trabajo", text: "El teletrabajo y los equipos híbridos se establecen como estándar profesional." },
-      { label: "Salud", text: "Auge de la telemedicina y cooperación científica internacional en línea." }
+    alcances: [
+      { label: "Educación", text: "Universidades y escuelas sostienen la formación en línea." },
+      { label: "Trabajo", text: "El teletrabajo y los equipos híbridos se consolidan." },
+      { label: "Salud", text: "Auge de la telemedicina y colaboración científica global." }
     ],
-    metric: { value: "4.900 M", label: "Usuarios en 2021; el tráfico web creció ~40% en un año" }
+    beneficio: "Mantuvo activas la educación, la salud y la economía pese al distanciamiento.",
+    metric: { value: "4.900 M", label: "Usuarios en 2021 (+40% tráfico global)" },
+    visualType: "hyperdigital"
   },
   {
     id: "y2022",
     year: "2022–2023",
     shortYear: "2022",
     era: "IA Generativa",
-    accent: "#34d399",
+    accentLight: "#076678",
+    accentDark: "#83a598",
     title: "Explosión de la IA Generativa",
-    subtitle: "De buscar información a co-crear texto, código y multimedia",
-    visualType: "genai",
     summary:
-      "La llegada masiva de modelos generativos (ChatGPT, generación de imágenes y asistentes de código) transforma el desarrollo profesional e intelectual: la informática ahora comprende lenguaje natural y colabora en tareas creativas.",
+      "Los modelos generativos permiten dialogar en lenguaje natural para co-crear texto, código, audio e imágenes.",
     pillars: {
-      sociedad:
-        "Redefinición de profesiones, productividad académica y debate ético sobre autoría y uso responsable.",
-      informacion:
-        "Se evoluciona de consultar enlaces a sintetizar, razonar y generar conocimiento asistido por IA.",
-      tecnologia:
-        "Grandes Modelos de Lenguaje (LLM), IA generativa multimodal y copilotos de desarrollo de software."
+      sociedad: "Transforma el desarrollo profesional, la educación y la ética tecnológica.",
+      informacion: "Se pasa de buscar enlaces a sintetizar y generar conocimiento asistido.",
+      tecnologia: "Grandes Modelos de Lenguaje (LLM) y copilotos de programación."
     },
-    highlights: [
-      { label: "2022", text: "ChatGPT alcanza 100 millones de usuarios en dos meses, récord de adopción." },
-      { label: "2023", text: "Integración de asistentes de IA en programación, educación y productividad diaria." },
-      { label: "Ética", text: "Avance de marcos internacionales para una inteligencia artificial segura y transparente." }
+    alcances: [
+      { label: "2022", text: "ChatGPT alcanza 100 M de usuarios en dos meses." },
+      { label: "2023", text: "Copilotos de IA se integran en oficinas, aulas y software." },
+      { label: "Ética", text: "Debate global sobre derechos de autor y uso responsable." }
     ],
-    metric: { value: "5.350 M", label: "Personas conectadas en la nueva ola de inteligencia aumentada" }
+    beneficio: "Potenció la productividad, el aprendizaje personalizado y la creatividad humana.",
+    metric: { value: "5.350 M", label: "Usuarios en la ola de inteligencia aumentada" },
+    visualType: "genai"
   },
   {
     id: "y2024",
     year: "2024–Actualidad",
     shortYear: "Hoy",
     era: "Sociedad Digital Inteligente",
-    accent: "#facc15",
-    title: "Agentes de IA, Conectividad Global y Futuro Digital",
-    subtitle: "La culminación actual de la transición hacia la sociedad digital",
-    visualType: "future",
+    accentLight: "#b57614",
+    accentDark: "#fabd2f",
+    title: "Agentes de IA y Futuro Digital",
     summary:
-      "Hoy vivimos en una sociedad digital plenamente consolidada donde convergen agentes de IA multimodales, computación espacial, Internet satelital de baja órbita y protocolos modernos como HTTP/3, con el desafío de la inclusión y la sostenibilidad.",
+      "Hoy convergen agentes multimodales, Internet satelital y HTTP/3 en una sociedad digital global.",
     pillars: {
-      sociedad:
-        "Sociedad hiperconectada e inteligente enfocada en ciudadanía digital, pensamiento crítico y sostenibilidad.",
-      informacion:
-        "Información multimodal (texto, voz, imagen y datos en tiempo real) procesada de forma inteligente y segura.",
-      tecnologia:
-        "Agentes autónomos de IA, computación espacial, Internet satelital, HTTP/3 (QUIC) y computación cuántica."
+      sociedad: "Ciudadanía digital enfocada en inclusión, pensamiento crítico y sostenibilidad.",
+      informacion: "Información multimodal procesada de forma inteligente y segura.",
+      tecnologia: "Agentes de IA, Internet satelital, HTTP/3 y computación espacial."
     },
-    highlights: [
-      { label: "IA Multimodal", text: "Sistemas que integran texto, audio, imagen y automatización asistida." },
-      { label: "Conectividad", text: "Internet satelital amplía el acceso hacia comunidades rurales y remotas." },
-      { label: "Desafío", text: "Equilibrar innovación tecnológica con ética, privacidad y sostenibilidad." }
+    alcances: [
+      { label: "Agentes IA", text: "Sistemas multimodales que asisten y automatizan tareas complejas." },
+      { label: "Satelital", text: "Conectividad de baja órbita llevando red a zonas rurales." },
+      { label: "Desafío", text: "Innovación equilibrada con ética, privacidad y sostenibilidad." }
     ],
-    metric: { value: "5.500+ M", label: "Más del 68% de la humanidad vive en la Sociedad Digital" }
+    beneficio: "Integra a más del 68% de la humanidad en un ecosistema digital más rápido y conectado.",
+    metric: { value: "5.500+ M", label: "Personas en la Sociedad Digital actual" },
+    visualType: "future"
   }
 ];

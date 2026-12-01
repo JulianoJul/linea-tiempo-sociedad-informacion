@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -17,16 +17,23 @@
     <div class="brand">
       <div class="brand-text">
         <h1>Evolución de la Sociedad de la Información <span class="period-pill">2000 – Actualidad</span></h1>
-        <p>De la sociedad postindustrial a la sociedad digital · La información en el tiempo y la revolución informática</p>
+        <p>De la sociedad postindustrial a la sociedad digital · Revolución informática</p>
       </div>
     </div>
 
-    <div class="team-list" aria-label="Integrantes del Grupo 4">
-      <span class="team-label">Grupo 4:</span>
-      <span>Juan Moya</span> ·
-      <span>Juliano Cardona</span> ·
-      <span>Robert Bergoderi</span> ·
-      <span>Edgar Henriquez</span>
+    <div class="header-right">
+      <div class="team-list" aria-label="Integrantes del Grupo 4">
+        <span class="team-label">Grupo 4:</span>
+        <span>Juan Moya</span> ·
+        <span>Juliano Cardona</span> ·
+        <span>Robert Bergoderi</span> ·
+        <span>Edgar Henriquez</span>
+      </div>
+
+      <button class="theme-toggle" id="btnTheme" type="button" aria-label="Cambiar tema visual" title="Cambiar entre tema claro y oscuro">
+        <span id="themeIcon">🌙</span>
+        <span id="themeText">Oscuro</span>
+      </button>
     </div>
   </header>
 
@@ -56,18 +63,17 @@
 
         <div class="metric-strip">
           <div class="metric-value" id="metricValue">361 M → 778 M</div>
-          <div class="metric-label" id="metricLabel">Usuarios de Internet entre 2000 y 2003</div>
+          <div class="metric-label" id="metricLabel">Usuarios conectados (2000–2003)</div>
         </div>
       </div>
 
       <article class="content-card">
         <div class="content-meta">
-          <span class="era-name" id="eraName">Era</span>
+          <span class="era-name" id="eraName">Conocimiento abierto</span>
           <span class="step-counter" id="stepCounter">01 / 09</span>
         </div>
 
         <h2 class="event-title" id="eventTitle">Título</h2>
-        <p class="event-subtitle" id="eventSubtitle">Subtítulo</p>
         <p class="event-summary" id="eventSummary"></p>
 
         <div class="pillars-box">
@@ -79,9 +85,14 @@
           <div class="pillar-panel" id="pillarPanel"></div>
         </div>
 
-        <div class="highlights-section">
-          <h3>Hitos destacados</h3>
-          <ul class="highlights-list" id="highlightsList"></ul>
+        <div class="alcances-section">
+          <h3>Alcances clave</h3>
+          <ul class="alcances-list" id="alcancesList"></ul>
+        </div>
+
+        <div class="beneficio-box">
+          <span class="beneficio-tag">Beneficio e impacto</span>
+          <p id="beneficioText"></p>
         </div>
       </article>
     </section>

@@ -1,21 +1,61 @@
 /**
  * Escenas multimedia interactivas por período (HTML5 Canvas 2D)
- * Diseñadas con alto contraste: fondo oscuro limpio, iluminación ambiental sutil
- * y etiquetas sobre cápsulas oscuras para máxima legibilidad en todos los hitos.
+ * Paleta Gruvbox adaptativa (Tema Claro predeterminado + Tema Oscuro)
+ * con alto contraste y etiquetas nítidas sobre cápsulas limpias.
  */
 
 window.MilestoneVisuals = (() => {
   let canvas = null;
   let ctx = null;
   let currentEvent = null;
+  let currentTheme = "light";
   let mouse = { x: 0.5, y: 0.5 };
   const startTime = performance.now();
+
+  const PALETTES = {
+    light: {
+      canvasBg: "#f9f5d7",
+      grid: "rgba(102, 92, 84, 0.11)",
+      connector: "rgba(102, 92, 84, 0.34)",
+      orbitMuted: "rgba(102, 92, 84, 0.24)",
+      pillBg: "#fffdf4",
+      pillText: "#282828",
+      pillShadow: "rgba(60, 56, 54, 0.12)",
+      nodeBg: "#fffdf4",
+      nodeCoreDot: "#282828",
+      hubText: "#fbf1c7",
+      cardBg: "#fffdf4",
+      cardActiveBg: "#fbf1c7",
+      cardMutedBorder: "#bdae93",
+      phoneBody: "#3c3836",
+      phoneScreen: "#fbf1c7",
+      swatches: ["#076678", "#8f3f71", "#427b58", "#af3a03", "#b57614", "#9d0006"]
+    },
+    dark: {
+      canvasBg: "#1d2021",
+      grid: "rgba(235, 219, 178, 0.065)",
+      connector: "rgba(213, 196, 161, 0.32)",
+      orbitMuted: "rgba(213, 196, 161, 0.22)",
+      pillBg: "#282828",
+      pillText: "#fbf1c7",
+      pillShadow: "rgba(0, 0, 0, 0.35)",
+      nodeBg: "#282828",
+      nodeCoreDot: "#fbf1c7",
+      hubText: "#1d2021",
+      cardBg: "#282828",
+      cardActiveBg: "#32302f",
+      cardMutedBorder: "#665c54",
+      phoneBody: "#3c3836",
+      phoneScreen: "#1d2021",
+      swatches: ["#83a598", "#d3869b", "#8ec07c", "#fe8019", "#fabd2f", "#fb4934"]
+    }
+  };
 
   function resize() {
     if (!canvas) return;
     const rect = canvas.getBoundingClientRect();
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const w = Math.max(320, Math.floor(rect.width));
+    const w = Math.max(300, Math.floor(rect.width));
     const h = Math.max(200, Math.floor(rect.height));
     if (canvas.width !== w * dpr || canvas.height !== h * dpr) {
       canvas.width = w * dpr;
@@ -47,35 +87,41 @@ window.MilestoneVisuals = (() => {
     currentEvent = evt;
   }
 
+  function setTheme(theme) {
+    currentTheme = theme === "dark" ? "dark" : "light";
+  }
+
   function hexToRgba(hex, alpha) {
     const num = parseInt(hex.replace("#", ""), 16);
     return `rgba(${(num >> 16) & 255},${(num >> 8) & 255},${num & 255},${alpha})`;
   }
 
-  function drawGridBg(w, h, color, t) {
-    // Base oscura profunda para garantizar contraste alto con figuras y textos
-    ctx.fillStyle = "#060b16";
+  function getAccent() {
+    if (!currentEvent) return currentTheme === "dark" ? "#83a598" : "#076678";
+    return currentTheme === "dark" ? currentEvent.accentDark : currentEvent.accentLight;
+  }
+
+  function drawGridBg(w, h, accent, pal, t) {
+    ctx.fillStyle = pal.canvasBg;
     ctx.fillRect(0, 0, w, h);
 
-    // Luz ambiental muy sutil (no lava las figuras ni las etiquetas)
-    const gx = w * (0.5 + (mouse.x - 0.5) * 0.18);
-    const gy = h * (0.48 + (mouse.y - 0.5) * 0.18);
-    const grad = ctx.createRadialGradient(gx, gy, 10, w * 0.5, h * 0.5, Math.max(w, h) * 0.68);
-    grad.addColorStop(0, hexToRgba(color, 0.09));
-    grad.addColorStop(0.55, hexToRgba(color, 0.03));
-    grad.addColorStop(1, "rgba(4, 7, 15, 0)");
+    // Suave viñeta cálida que nunca compite con las figuras
+    const gx = w * (0.5 + (mouse.x - 0.5) * 0.14);
+    const gy = h * (0.46 + (mouse.y - 0.5) * 0.14);
+    const grad = ctx.createRadialGradient(gx, gy, 10, w * 0.5, h * 0.5, Math.max(w, h) * 0.65);
+    grad.addColorStop(0, hexToRgba(accent, currentTheme === "light" ? 0.07 : 0.09));
+    grad.addColorStop(1, "rgba(0,0,0,0)");
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, w, h);
 
-    // Retícula geométrica discreta
-    ctx.strokeStyle = "rgba(148, 163, 184, 0.065)";
+    ctx.strokeStyle = pal.grid;
     ctx.lineWidth = 1;
-    const step = 32;
-    const shift = (t * 6) % step;
+    const step = 30;
+    const shift = (t * 5) % step;
     for (let x = -step; x < w + step; x += step) {
       ctx.beginPath();
-      ctx.moveTo(x + shift * 0.25, 0);
-      ctx.lineTo(x + shift * 0.25, h);
+      ctx.moveTo(x + shift * 0.2, 0);
+      ctx.lineTo(x + shift * 0.2, h);
       ctx.stroke();
     }
     for (let y = -step; y < h + step; y += step) {
@@ -86,15 +132,15 @@ window.MilestoneVisuals = (() => {
     }
   }
 
-  function drawLabel(text, x, y, color = "#f8fafc", align = "center", size = 11) {
+  function drawLabel(text, x, y, color, size = 11) {
     ctx.font = `600 ${size}px "JetBrains Mono", monospace`;
-    ctx.textAlign = align;
+    ctx.textAlign = "center";
     ctx.textBaseline = "middle";
     ctx.fillStyle = color;
     ctx.fillText(text, x, y);
   }
 
-  function drawPill(text, x, y, borderColor = "rgba(226, 232, 240, 0.3)", textColor = "#f8fafc", size = 10) {
+  function drawPill(text, x, y, borderColor, pal, size = 9.5) {
     ctx.font = `600 ${size}px "JetBrains Mono", monospace`;
     const metrics = ctx.measureText(text);
     const padX = 9;
@@ -102,45 +148,62 @@ window.MilestoneVisuals = (() => {
     const bh = size + 10;
 
     ctx.save();
-    ctx.fillStyle = "rgba(6, 11, 22, 0.92)";
+    ctx.shadowColor = pal.pillShadow;
+    ctx.shadowBlur = 8;
+    ctx.shadowOffsetY = 2;
+    ctx.fillStyle = pal.pillBg;
     ctx.strokeStyle = borderColor;
-    ctx.lineWidth = 1.25;
+    ctx.lineWidth = 1.6;
     ctx.beginPath();
-    ctx.roundRect(x - bw / 2, y - bh / 2, bw, bh, 6);
+    ctx.roundRect(x - bw / 2, y - bh / 2, bw, bh, 7);
     ctx.fill();
     ctx.stroke();
     ctx.restore();
 
-    drawLabel(text, x, y + 0.5, textColor, "center", size);
+    drawLabel(text, x, y + 0.5, pal.pillText, size);
   }
 
-  function drawCaption(text, w, h, accent) {
-    drawPill(text, w * 0.5, h - 19, hexToRgba(accent, 0.55), "#f1f5f9", 9.5);
+  function drawCaption(text, w, h, accent, pal) {
+    drawPill(text, w * 0.5, h - 19, accent, pal, 9.2);
   }
 
-  function drawNode(x, y, r, color, label, innerFill = "#091124") {
+  function drawHub(x, y, r, color, text, pal, fontSize = 12) {
     ctx.save();
-    ctx.shadowColor = hexToRgba(color, 0.55);
-    ctx.shadowBlur = 10;
-    ctx.fillStyle = innerFill;
+    ctx.shadowColor = hexToRgba(color, 0.28);
+    ctx.shadowBlur = 14;
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.arc(x, y, r, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+
+    ctx.strokeStyle = pal.pillBg;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.arc(x, y, r - 3, 0, Math.PI * 2);
+    ctx.stroke();
+
+    drawLabel(text, x, y + 0.5, pal.hubText, fontSize);
+  }
+
+  function drawNode(x, y, r, color, label, pal) {
+    ctx.save();
+    ctx.fillStyle = pal.nodeBg;
     ctx.strokeStyle = color;
-    ctx.lineWidth = 2.4;
+    ctx.lineWidth = 2.6;
     ctx.beginPath();
     ctx.arc(x, y, r, 0, Math.PI * 2);
     ctx.fill();
     ctx.stroke();
     ctx.restore();
 
-    // Punto interno de alto contraste para nodos pequeños
-    if (r <= 11) {
-      ctx.fillStyle = "#f8fafc";
-      ctx.beginPath();
-      ctx.arc(x, y, Math.max(2, r * 0.32), 0, Math.PI * 2);
-      ctx.fill();
-    }
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.arc(x, y, Math.max(2.5, r * 0.36), 0, Math.PI * 2);
+    ctx.fill();
 
     if (label) {
-      drawPill(label, x, y + r + 16, hexToRgba(color, 0.6), "#f8fafc", 9.5);
+      drawPill(label, x, y + r + 16, color, pal, 9.5);
     }
   }
 
@@ -149,80 +212,79 @@ window.MilestoneVisuals = (() => {
     resize();
     const w = canvas.getBoundingClientRect().width;
     const h = canvas.getBoundingClientRect().height;
-    const accent = currentEvent.accent || "#38bdf8";
+    const pal = PALETTES[currentTheme];
+    const accent = getAccent();
 
-    drawGridBg(w, h, accent, t);
-    const mx = (mouse.x - 0.5) * 20;
-    const my = (mouse.y - 0.5) * 14;
+    drawGridBg(w, h, accent, pal, t);
+    const mx = (mouse.x - 0.5) * 18;
+    const my = (mouse.y - 0.5) * 12;
 
     switch (currentEvent.visualType) {
-      case "knowledge": drawKnowledge(w, h, t, accent, mx, my); break;
-      case "social": drawSocial(w, h, t, accent, mx, my); break;
-      case "mobile": drawMobile(w, h, t, accent, mx, my); break;
-      case "cloud": drawCloud(w, h, t, accent, mx, my); break;
-      case "vr_iot": drawVrIot(w, h, t, accent, mx, my); break;
-      case "ai_algo": drawAiAlgo(w, h, t, accent, mx, my); break;
-      case "hyperdigital": drawHyperdigital(w, h, t, accent, mx, my); break;
-      case "genai": drawGenAi(w, h, t, accent, mx, my); break;
+      case "knowledge": drawKnowledge(w, h, t, accent, pal, mx, my); break;
+      case "social": drawSocial(w, h, t, accent, pal, mx, my); break;
+      case "mobile": drawMobile(w, h, t, accent, pal, mx, my); break;
+      case "cloud": drawCloud(w, h, t, accent, pal, mx, my); break;
+      case "vr_iot": drawVrIot(w, h, t, accent, pal, mx, my); break;
+      case "ai_algo": drawAiAlgo(w, h, t, accent, pal, mx, my); break;
+      case "hyperdigital": drawHyperdigital(w, h, t, accent, pal, mx, my); break;
+      case "genai": drawGenAi(w, h, t, accent, pal, mx, my); break;
       case "future":
-      default: drawFuture(w, h, t, accent, mx, my); break;
+      default: drawFuture(w, h, t, accent, pal, mx, my); break;
     }
   }
 
-  function drawKnowledge(w, h, t, accent, mx, my) {
+  function drawKnowledge(w, h, t, accent, pal, mx, my) {
     const cx = w * 0.5 + mx * 0.35;
-    const cy = h * 0.45 + my * 0.3;
+    const cy = h * 0.45 + my * 0.28;
 
     for (let i = 1; i <= 3; i++) {
-      ctx.strokeStyle = i === 2 ? "rgba(226, 232, 240, 0.22)" : hexToRgba(accent, 0.32);
-      ctx.lineWidth = 1.5;
+      ctx.strokeStyle = i === 2 ? pal.orbitMuted : hexToRgba(accent, 0.36);
+      ctx.lineWidth = 1.6;
       ctx.beginPath();
-      ctx.ellipse(cx, cy, 44 * i, 21 * i, t * 0.18 * (i % 2 ? 1 : -1), 0, Math.PI * 2);
+      ctx.ellipse(cx, cy, 42 * i, 20 * i, t * 0.16 * (i % 2 ? 1 : -1), 0, Math.PI * 2);
       ctx.stroke();
     }
 
-    const tags = ["Banda Ancha", "Wikipedia 2001", "HTTP / HTML", "Wi-Fi", "Google", "VoIP"];
+    const tags = ["Banda Ancha", "Wikipedia", "HTTP / HTML", "Wi-Fi", "Google", "VoIP"];
     const rx = Math.min(w * 0.31, 145);
-    const ry = Math.min(h * 0.27, 84);
+    const ry = Math.min(h * 0.26, 82);
     const pts = tags.map((tag, i) => {
-      const ang = t * 0.32 + (i * Math.PI * 2) / tags.length;
-      return { tag, x: cx + Math.cos(ang) * rx, y: cy + Math.sin(ang) * ry };
+      const ang = t * 0.3 + (i * Math.PI * 2) / tags.length;
+      return { tag, col: pal.swatches[i % pal.swatches.length], x: cx + Math.cos(ang) * rx, y: cy + Math.sin(ang) * ry };
     });
 
     pts.forEach((p) => {
-      ctx.strokeStyle = "rgba(148, 163, 184, 0.35)";
-      ctx.lineWidth = 1.2;
+      ctx.strokeStyle = pal.connector;
+      ctx.lineWidth = 1.3;
       ctx.beginPath();
       ctx.moveTo(cx, cy);
       ctx.lineTo(p.x, p.y);
       ctx.stroke();
     });
 
-    drawNode(cx, cy, 32, accent, null, "#0b162c");
-    drawLabel("WWW", cx, cy + 1, "#ffffff", "center", 14);
-
-    pts.forEach((p, i) => {
-      const border = i % 2 === 0 ? accent : "#93c5fd";
-      drawPill(p.tag, p.x, p.y, border, "#ffffff", 10);
-    });
-
-    drawCaption("CONOCIMIENTO ABIERTO · BANDA ANCHA · WEB", w, h, accent);
+    drawHub(cx, cy, 31, accent, "WWW", pal, 13);
+    pts.forEach((p) => drawPill(p.tag, p.x, p.y, p.col, pal, 9.8));
+    drawCaption("CONOCIMIENTO ABIERTO · BANDA ANCHA", w, h, accent, pal);
   }
 
-  function drawSocial(w, h, t, accent, mx, my) {
+  function drawSocial(w, h, t, accent, pal, mx, my) {
     const cx = w * 0.5 + mx * 0.3;
-    const cy = h * 0.46 + my * 0.3;
+    const cy = h * 0.45 + my * 0.25;
     const count = 12;
-    const maxR = Math.min(w * 0.33, h * 0.32, 118);
+    const maxR = Math.min(w * 0.32, h * 0.3, 114);
     const pts = [];
     for (let i = 0; i < count; i++) {
-      const a = (i / count) * Math.PI * 2 + t * 0.15;
+      const a = (i / count) * Math.PI * 2 + t * 0.14;
       const rad = i % 2 === 0 ? maxR : maxR * 0.58;
-      pts.push({ x: cx + Math.cos(a) * rad * 1.18, y: cy + Math.sin(a) * rad * 0.85 });
+      pts.push({
+        x: cx + Math.cos(a) * rad * 1.15,
+        y: cy + Math.sin(a) * rad * 0.84,
+        col: pal.swatches[i % pal.swatches.length]
+      });
     }
 
-    ctx.strokeStyle = "rgba(165, 180, 252, 0.28)";
-    ctx.lineWidth = 1.25;
+    ctx.strokeStyle = pal.connector;
+    ctx.lineWidth = 1.3;
     for (let i = 0; i < count; i++) {
       for (let j = i + 1; j < count; j++) {
         if ((i + j) % 4 === 0) {
@@ -235,145 +297,126 @@ window.MilestoneVisuals = (() => {
     }
 
     pts.forEach((p, i) => {
-      const pulse = 6 + Math.sin(t * 2.8 + i) * 1.5;
-      const col = i % 3 === 0 ? "#f472b6" : (i % 3 === 1 ? "#38bdf8" : accent);
-      drawNode(p.x, p.y, pulse, col);
+      const pulse = 6.5 + Math.sin(t * 2.5 + i) * 1.5;
+      drawNode(p.x, p.y, pulse, p.col, null, pal);
     });
 
-    drawNode(cx, cy, 29, "#f8fafc", null, "#101833");
-    drawLabel("WEB 2.0", cx, cy + 1, "#ffffff", "center", 10.5);
-    drawCaption("REDES SOCIALES · VIDEO · PROSUMIDORES", w, h, accent);
+    drawHub(cx, cy, 30, accent, "WEB 2.0", pal, 10.5);
+    drawCaption("REDES SOCIALES · VIDEO · PROSUMIDORES", w, h, accent, pal);
   }
 
-  function drawMobile(w, h, t, accent, mx, my) {
-    const cx = w * 0.5 + mx * 0.35;
-    const cy = h * 0.45 + my * 0.28;
+  function drawMobile(w, h, t, accent, pal, mx, my) {
+    const cx = w * 0.5 + mx * 0.3;
+    const cy = h * 0.45 + my * 0.24;
 
     for (let i = 1; i <= 4; i++) {
-      const r = ((t * 44 + i * 38) % 155) + 46;
-      const alpha = Math.max(0, 1 - r / 200) * 0.5;
-      ctx.strokeStyle = i % 2 === 0 ? `rgba(226, 232, 240, ${alpha * 0.7})` : hexToRgba(accent, alpha);
-      ctx.lineWidth = 1.8;
+      const r = ((t * 40 + i * 38) % 150) + 46;
+      const alpha = Math.max(0, 1 - r / 196) * 0.55;
+      ctx.strokeStyle = hexToRgba(pal.swatches[i % pal.swatches.length], alpha);
+      ctx.lineWidth = 2;
       ctx.beginPath();
       ctx.arc(cx, cy, r, 0, Math.PI * 2);
       ctx.stroke();
     }
 
-    const pw = 108, ph = 186;
+    const pw = 108, ph = 184;
     ctx.save();
-    ctx.fillStyle = "#0d1629";
-    ctx.strokeStyle = "#e2e8f0";
-    ctx.lineWidth = 2.2;
-    ctx.shadowColor = hexToRgba(accent, 0.45);
-    ctx.shadowBlur = 16;
+    ctx.fillStyle = pal.phoneBody;
+    ctx.strokeStyle = accent;
+    ctx.lineWidth = 2.6;
     ctx.beginPath();
     ctx.roundRect(cx - pw / 2, cy - ph / 2, pw, ph, 18);
     ctx.fill();
     ctx.stroke();
     ctx.restore();
 
-    // Pantalla oscura de alto contraste
-    ctx.fillStyle = "#040812";
-    ctx.strokeStyle = hexToRgba(accent, 0.6);
-    ctx.lineWidth = 1;
+    ctx.fillStyle = pal.phoneScreen;
     ctx.fillRect(cx - pw / 2 + 9, cy - ph / 2 + 20, pw - 18, ph - 42);
-    ctx.strokeRect(cx - pw / 2 + 9, cy - ph / 2 + 20, pw - 18, ph - 42);
 
-    const colors = ["#38bdf8", "#a78bfa", "#2dd4bf", "#f472b6", "#facc15", "#34d399"];
     for (let row = 0; row < 4; row++) {
       for (let col = 0; col < 3; col++) {
         const ax = cx - 32 + col * 24;
-        const ay = cy - 58 + row * 28;
+        const ay = cy - 56 + row * 28;
         const active = Math.floor(t * 2.4) % 12 === row * 3 + col;
-        ctx.fillStyle = colors[(row * 3 + col) % colors.length];
-        ctx.globalAlpha = active ? 1 : 0.72;
+        ctx.fillStyle = pal.swatches[(row * 3 + col) % pal.swatches.length];
+        ctx.globalAlpha = active ? 1 : 0.78;
         ctx.beginPath();
         ctx.roundRect(ax, ay, 16, 16, 4);
         ctx.fill();
         if (active) {
-          ctx.strokeStyle = "#ffffff";
+          ctx.strokeStyle = pal.pillText;
           ctx.lineWidth = 1.6;
           ctx.stroke();
         }
       }
     }
     ctx.globalAlpha = 1;
-    drawCaption("SMARTPHONES · APPS · CONECTIVIDAD UBICUA", w, h, accent);
+    drawCaption("SMARTPHONES · APPS · CONECTIVIDAD MÓVIL", w, h, accent, pal);
   }
 
-  function drawCloud(w, h, t, accent, mx, my) {
+  function drawCloud(w, h, t, accent, pal, mx, my) {
     const cx = w * 0.5 + mx * 0.25;
-    const cy = h * 0.33 + my * 0.2;
+    const cy = h * 0.32 + my * 0.18;
 
     const targets = [
-      { x: w * 0.17, y: h * 0.74, label: "Data Center", col: "#38bdf8" },
-      { x: w * 0.39, y: h * 0.78, label: "4G LTE", col: "#a78bfa" },
-      { x: w * 0.61, y: h * 0.78, label: "SaaS Apps", col: "#34d399" },
-      { x: w * 0.83, y: h * 0.74, label: "Analítica", col: "#facc15" }
+      { x: w * 0.17, y: h * 0.73, label: "Data Center", col: pal.swatches[0] },
+      { x: w * 0.39, y: h * 0.77, label: "4G LTE", col: pal.swatches[1] },
+      { x: w * 0.61, y: h * 0.77, label: "SaaS Apps", col: pal.swatches[2] },
+      { x: w * 0.83, y: h * 0.73, label: "Analítica", col: pal.swatches[4] }
     ];
 
     targets.forEach((tg, i) => {
-      ctx.strokeStyle = "rgba(148, 163, 184, 0.45)";
-      ctx.lineWidth = 1.5;
+      ctx.strokeStyle = pal.connector;
+      ctx.lineWidth = 1.6;
       ctx.setLineDash([4, 4]);
       ctx.beginPath();
-      ctx.moveTo(cx, cy + 32);
-      ctx.lineTo(tg.x, tg.y - 12);
+      ctx.moveTo(cx, cy + 30);
+      ctx.lineTo(tg.x, tg.y - 11);
       ctx.stroke();
       ctx.setLineDash([]);
 
-      const p = (t * 0.65 + i * 0.25) % 1;
+      const p = (t * 0.6 + i * 0.25) % 1;
       const px = cx + (tg.x - cx) * p;
-      const py = cy + 32 + (tg.y - 12 - (cy + 32)) * p;
-      ctx.fillStyle = "#ffffff";
+      const py = cy + 30 + (tg.y - 11 - (cy + 30)) * p;
+      ctx.fillStyle = tg.col;
       ctx.beginPath();
-      ctx.arc(px, py, 3.8, 0, Math.PI * 2);
+      ctx.arc(px, py, 4.2, 0, Math.PI * 2);
       ctx.fill();
 
-      drawNode(tg.x, tg.y - 12, 9, tg.col, tg.label);
+      drawNode(tg.x, tg.y - 11, 8.5, tg.col, tg.label, pal);
     });
 
-    // Nube sólida oscura con borde brillante de alto contraste
     ctx.save();
-    ctx.fillStyle = "#0b1529";
-    ctx.strokeStyle = accent;
-    ctx.lineWidth = 2.6;
-    ctx.shadowColor = hexToRgba(accent, 0.45);
-    ctx.shadowBlur = 14;
+    ctx.fillStyle = accent;
+    ctx.strokeStyle = pal.pillBg;
+    ctx.lineWidth = 2.4;
     ctx.beginPath();
-    ctx.arc(cx - 48, cy + 8, 28, Math.PI * 0.5, Math.PI * 1.5);
-    ctx.arc(cx - 12, cy - 16, 36, Math.PI, Math.PI * 1.9);
-    ctx.arc(cx + 38, cy - 4, 30, Math.PI * 1.2, Math.PI * 0.5);
+    ctx.arc(cx - 48, cy + 8, 27, Math.PI * 0.5, Math.PI * 1.5);
+    ctx.arc(cx - 12, cy - 16, 35, Math.PI, Math.PI * 1.9);
+    ctx.arc(cx + 38, cy - 4, 29, Math.PI * 1.2, Math.PI * 0.5);
     ctx.closePath();
     ctx.fill();
     ctx.stroke();
     ctx.restore();
 
-    drawLabel("CLOUD · BIG DATA", cx, cy + 10, "#ffffff", "center", 11);
-    drawCaption("ALMACENAMIENTO GLOBAL Y TRANSFERENCIA 4G", w, h, accent);
+    drawLabel("CLOUD · BIG DATA", cx, cy + 9, pal.hubText, 11);
+    drawCaption("NUBE GLOBAL Y REDES 4G LTE", w, h, accent, pal);
   }
 
-  function drawVrIot(w, h, t, accent, mx, my) {
-    const cx = w * 0.5 + mx * 0.35;
-    const cy = h * 0.44 + my * 0.28;
-    const nodes = [
-      { lbl: "Sensores IoT", col: "#38bdf8" },
-      { lbl: "Smart Home", col: "#c084fc" },
-      { lbl: "Wearables", col: "#34d399" },
-      { lbl: "VR / AR", col: "#f472b6" },
-      { lbl: "HTTPS", col: "#facc15" },
-      { lbl: "E-Commerce", col: "#60a5fa" }
-    ];
-    const rx = Math.min(w * 0.31, 145);
-    const ry = Math.min(h * 0.26, 84);
+  function drawVrIot(w, h, t, accent, pal, mx, my) {
+    const cx = w * 0.5 + mx * 0.3;
+    const cy = h * 0.44 + my * 0.25;
+    const labels = ["Sensores IoT", "Smart Home", "Wearables", "VR / AR", "HTTPS", "E-Commerce"];
+    const rx = Math.min(w * 0.31, 142);
+    const ry = Math.min(h * 0.26, 82);
 
-    const pts = nodes.map((item, i) => {
-      const a = t * 0.28 + (i * Math.PI * 2) / nodes.length;
-      return { ...item, x: cx + Math.cos(a) * rx, y: cy + Math.sin(a) * ry };
+    const pts = labels.map((lbl, i) => {
+      const a = t * 0.26 + (i * Math.PI * 2) / labels.length;
+      return { lbl, col: pal.swatches[i % pal.swatches.length], x: cx + Math.cos(a) * rx, y: cy + Math.sin(a) * ry };
     });
 
     pts.forEach((p) => {
-      ctx.strokeStyle = "rgba(203, 213, 225, 0.32)";
+      ctx.strokeStyle = pal.connector;
       ctx.lineWidth = 1.4;
       ctx.beginPath();
       ctx.moveTo(cx, cy);
@@ -381,23 +424,21 @@ window.MilestoneVisuals = (() => {
       ctx.stroke();
     });
 
-    drawNode(cx, cy, 27, "#f8fafc", null, "#180f2c");
-    drawLabel("IoT", cx, cy + 1, "#ffffff", "center", 13);
-
-    pts.forEach((p) => drawNode(p.x, p.y, 8, p.col, p.lbl));
-    drawCaption("OBJETOS CONECTADOS Y ECONOMÍA DIGITAL", w, h, accent);
+    drawHub(cx, cy, 27, accent, "IoT", pal, 13);
+    pts.forEach((p) => drawNode(p.x, p.y, 8, p.col, p.lbl, pal));
+    drawCaption("OBJETOS CONECTADOS Y ECONOMÍA DIGITAL", w, h, accent, pal);
   }
 
-  function drawAiAlgo(w, h, t, accent, mx, my) {
+  function drawAiAlgo(w, h, t, accent, pal, mx, my) {
     const layers = [3, 5, 5, 3];
     const xs = [w * 0.18, w * 0.4, w * 0.62, w * 0.82];
-    const layerColors = ["#38bdf8", accent, "#c084fc", "#facc15"];
+    const layerCols = [pal.swatches[0], accent, pal.swatches[1], pal.swatches[4]];
 
     const nodesByLayer = layers.map((count, li) => {
       const arr = [];
       for (let i = 0; i < count; i++) {
         const y = h * 0.18 + ((h * 0.56) / Math.max(1, count - 1)) * i;
-        arr.push({ x: xs[li] + mx * (li - 1.5) * 0.18, y: y + my * 0.2 });
+        arr.push({ x: xs[li] + mx * (li - 1.5) * 0.16, y: y + my * 0.18 });
       }
       return arr;
     });
@@ -405,9 +446,9 @@ window.MilestoneVisuals = (() => {
     for (let l = 0; l < nodesByLayer.length - 1; l++) {
       nodesByLayer[l].forEach((a, ia) => {
         nodesByLayer[l + 1].forEach((b, ib) => {
-          const pulse = 0.16 + 0.24 * Math.abs(Math.sin(t * 2 + ia + ib + l));
-          ctx.strokeStyle = `rgba(226, 232, 240, ${pulse})`;
-          ctx.lineWidth = 1.25;
+          const pulse = 0.16 + 0.25 * Math.abs(Math.sin(t * 2 + ia + ib + l));
+          ctx.strokeStyle = hexToRgba(layerCols[l], pulse);
+          ctx.lineWidth = 1.3;
           ctx.beginPath();
           ctx.moveTo(a.x, a.y);
           ctx.lineTo(b.x, b.y);
@@ -418,21 +459,21 @@ window.MilestoneVisuals = (() => {
 
     nodesByLayer.forEach((layer, l) => {
       layer.forEach((n, i) => {
-        const active = Math.sin(t * 2.8 - l * 0.9 + i) > 0.35;
-        drawNode(n.x, n.y, active ? 10 : 8, active ? "#ffffff" : layerColors[l]);
+        const active = Math.sin(t * 2.6 - l * 0.9 + i) > 0.35;
+        drawNode(n.x, n.y, active ? 10 : 7.5, layerCols[l], null, pal);
       });
     });
 
-    drawCaption("DEEP LEARNING · TRANSFORMERS (2017) · REDES 5G", w, h, accent);
+    drawCaption("DEEP LEARNING · TRANSFORMERS · REDES 5G", w, h, accent, pal);
   }
 
-  function drawHyperdigital(w, h, t, accent, mx, my) {
+  function drawHyperdigital(w, h, t, accent, pal, mx, my) {
     const cols = 3, rows = 2;
-    const pad = 12;
+    const pad = 11;
     const gridW = w * 0.82;
     const gridH = h * 0.62;
-    const startX = (w - gridW) / 2 + mx * 0.25;
-    const startY = (h - gridH) / 2 - 14 + my * 0.22;
+    const startX = (w - gridW) / 2 + mx * 0.2;
+    const startY = (h - gridH) / 2 - 14 + my * 0.18;
     const cw = (gridW - pad * (cols - 1)) / cols;
     const ch = (gridH - pad * (rows - 1)) / rows;
     const roles = ["Aula Virtual", "Teletrabajo", "Telemedicina", "Nube Docs", "E-Commerce", "Campus Web"];
@@ -442,121 +483,105 @@ window.MilestoneVisuals = (() => {
         const idx = r * cols + c;
         const x = startX + c * (cw + pad);
         const y = startY + r * (ch + pad);
-        const speaking = Math.floor(t * 1.2) % 6 === idx;
+        const speaking = Math.floor(t * 1.15) % 6 === idx;
+        const cardCol = pal.swatches[idx % pal.swatches.length];
 
-        ctx.fillStyle = speaking ? "#162038" : "#0b1324";
-        ctx.strokeStyle = speaking ? accent : "rgba(148, 163, 184, 0.42)";
+        ctx.fillStyle = speaking ? pal.cardActiveBg : pal.cardBg;
+        ctx.strokeStyle = speaking ? cardCol : pal.cardMutedBorder;
         ctx.lineWidth = speaking ? 2.4 : 1.3;
         ctx.beginPath();
         ctx.roundRect(x, y, cw, ch, 10);
         ctx.fill();
         ctx.stroke();
 
-        ctx.fillStyle = speaking ? hexToRgba(accent, 0.28) : "rgba(56, 189, 248, 0.14)";
-        ctx.strokeStyle = speaking ? accent : "rgba(148, 163, 184, 0.4)";
-        ctx.lineWidth = 1.4;
+        ctx.fillStyle = hexToRgba(cardCol, speaking ? 0.22 : 0.12);
+        ctx.strokeStyle = cardCol;
+        ctx.lineWidth = 1.6;
         ctx.beginPath();
-        ctx.arc(x + cw / 2, y + ch / 2 - 10, 17, 0, Math.PI * 2);
+        ctx.arc(x + cw / 2, y + ch / 2 - 10, 16, 0, Math.PI * 2);
         ctx.fill();
         ctx.stroke();
 
         if (speaking) {
           for (let b = -2; b <= 2; b++) {
-            const bh = 6 + Math.abs(Math.sin(t * 10 + b)) * 12;
-            ctx.fillStyle = "#ffffff";
-            ctx.fillRect(x + cw / 2 + b * 5.5 - 1.5, y + ch / 2 - 10 - bh / 2, 3, bh);
+            const bh = 6 + Math.abs(Math.sin(t * 9 + b)) * 11;
+            ctx.fillStyle = cardCol;
+            ctx.fillRect(x + cw / 2 + b * 5.2 - 1.5, y + ch / 2 - 10 - bh / 2, 3, bh);
           }
         } else {
-          ctx.fillStyle = "#cbd5e1";
+          ctx.fillStyle = cardCol;
           ctx.beginPath();
-          ctx.arc(x + cw / 2, y + ch / 2 - 13, 5, 0, Math.PI * 2);
+          ctx.arc(x + cw / 2, y + ch / 2 - 10, 4.5, 0, Math.PI * 2);
           ctx.fill();
         }
-        drawLabel(roles[idx], x + cw / 2, y + ch - 13, "#f8fafc", "center", 9.5);
+        drawLabel(roles[idx], x + cw / 2, y + ch - 13, pal.pillText, 9.2);
       }
     }
-    drawCaption("CONECTIVIDAD COMO INFRAESTRUCTURA VITAL (2020–2021)", w, h, accent);
+    drawCaption("CONECTIVIDAD COMO INFRAESTRUCTURA VITAL", w, h, accent, pal);
   }
 
-  function drawGenAi(w, h, t, accent, mx, my) {
-    const cy = h * 0.45 + my * 0.25;
-    const waveColors = [hexToRgba(accent, 0.35), "rgba(56, 189, 248, 0.35)", "rgba(167, 139, 250, 0.32)"];
+  function drawGenAi(w, h, t, accent, pal, mx, my) {
+    const cy = h * 0.45 + my * 0.22;
+    const waveCols = [pal.swatches[0], pal.swatches[1], pal.swatches[2]];
 
-    waveColors.forEach((col, i) => {
-      ctx.strokeStyle = col;
-      ctx.lineWidth = 2;
+    waveCols.forEach((col, i) => {
+      ctx.strokeStyle = hexToRgba(col, 0.48);
+      ctx.lineWidth = 2.2;
       ctx.beginPath();
       for (let x = 24; x <= w - 24; x += 6) {
         const norm = (x - 24) / (w - 48);
         const env = Math.sin(norm * Math.PI);
-        const y = cy + Math.sin(norm * 9 + t * (1.8 + i * 0.55) + i * 1.4) * 44 * env;
+        const y = cy + Math.sin(norm * 8.5 + t * (1.7 + i * 0.5) + i * 1.4) * 42 * env;
         if (x === 24) ctx.moveTo(x, y);
         else ctx.lineTo(x, y);
       }
       ctx.stroke();
     });
 
-    const tokens = [
-      { lbl: "Texto / LLM", col: "#34d399" },
-      { lbl: "Código", col: "#38bdf8" },
-      { lbl: "Imagen", col: "#f472b6" },
-      { lbl: "Audio", col: "#facc15" },
-      { lbl: "Razonar", col: "#a78bfa" }
-    ];
+    const tokens = ["Texto / LLM", "Código", "Imagen", "Audio", "Razonar"];
     tokens.forEach((tk, i) => {
-      const x = w * (0.14 + i * 0.18) + mx * 0.2;
-      const y = cy + Math.sin(t * 2 + i * 1.15) * 52;
-      drawPill(tk.lbl, x, y, tk.col, "#ffffff", 9.5);
+      const x = w * (0.14 + i * 0.18) + mx * 0.18;
+      const y = cy + Math.sin(t * 2 + i * 1.15) * 48;
+      drawPill(tk, x, y, pal.swatches[i % pal.swatches.length], pal, 9.5);
     });
 
-    drawCaption("INTELIGENCIA ARTIFICIAL GENERATIVA Y CO-CREACIÓN", w, h, accent);
+    drawCaption("INTELIGENCIA ARTIFICIAL GENERATIVA Y CO-CREACIÓN", w, h, accent, pal);
   }
 
-  function drawFuture(w, h, t, accent, mx, my) {
-    const cx = w * 0.5 + mx * 0.35;
-    const cy = h * 0.45 + my * 0.25;
+  function drawFuture(w, h, t, accent, pal, mx, my) {
+    const cx = w * 0.5 + mx * 0.3;
+    const cy = h * 0.45 + my * 0.22;
 
-    // Órbitas con contraste limpio (azules/plateadas y dorado sutil, sin saturar el fondo)
     for (let r = 1; r <= 4; r++) {
-      ctx.strokeStyle = r % 2 === 0 ? "rgba(148, 163, 184, 0.24)" : hexToRgba(accent, 0.32);
-      ctx.lineWidth = 1.4;
+      ctx.strokeStyle = r % 2 === 0 ? pal.orbitMuted : hexToRgba(accent, 0.36);
+      ctx.lineWidth = 1.5;
       ctx.beginPath();
-      ctx.ellipse(cx, cy, r * 36, r * 16, t * 0.22 + r * 0.6, 0, Math.PI * 2);
+      ctx.ellipse(cx, cy, r * 35, r * 15, t * 0.2 + r * 0.6, 0, Math.PI * 2);
       ctx.stroke();
     }
 
-    const items = [
-      { lbl: "Agentes IA", col: "#facc15" },
-      { lbl: "Satelital", col: "#38bdf8" },
-      { lbl: "HTTP/3", col: "#34d399" },
-      { lbl: "Cuántica", col: "#c084fc" },
-      { lbl: "Espacial", col: "#fb923c" },
-      { lbl: "Ética Digital", col: "#f472b6" }
-    ];
-    const rx = Math.min(w * 0.31, 150);
-    const ry = Math.min(h * 0.26, 84);
+    const labels = ["Agentes IA", "Satelital", "HTTP/3", "Cuántica", "Espacial", "Ética"];
+    const rx = Math.min(w * 0.31, 145);
+    const ry = Math.min(h * 0.26, 82);
 
-    const pts = items.map((item, i) => {
-      const a = t * 0.36 + (i * Math.PI * 2) / items.length;
-      return { ...item, x: cx + Math.cos(a) * rx, y: cy + Math.sin(a) * ry };
+    const pts = labels.map((lbl, i) => {
+      const a = t * 0.34 + (i * Math.PI * 2) / labels.length;
+      return { lbl, col: pal.swatches[i % pal.swatches.length], x: cx + Math.cos(a) * rx, y: cy + Math.sin(a) * ry };
     });
 
     pts.forEach((p) => {
-      ctx.strokeStyle = "rgba(148, 163, 184, 0.28)";
-      ctx.lineWidth = 1.2;
+      ctx.strokeStyle = pal.connector;
+      ctx.lineWidth = 1.3;
       ctx.beginPath();
       ctx.moveTo(cx, cy);
       ctx.lineTo(p.x, p.y);
       ctx.stroke();
     });
 
-    // Núcleo central oscuro con borde dorado/blanco nítido
-    drawNode(cx, cy, 26, accent, null, "#0a1020");
-    drawLabel("HOY", cx, cy + 1, "#ffffff", "center", 12);
-
-    pts.forEach((p) => drawNode(p.x, p.y, 8, p.col, p.lbl));
-    drawCaption("SOCIEDAD DIGITAL INTELIGENTE Y SOSTENIBLE", w, h, accent);
+    drawHub(cx, cy, 26, accent, "HOY", pal, 11.5);
+    pts.forEach((p) => drawNode(p.x, p.y, 8, p.col, p.lbl, pal));
+    drawCaption("SOCIEDAD DIGITAL INTELIGENTE Y SOSTENIBLE", w, h, accent, pal);
   }
 
-  return { init, setEvent };
+  return { init, setEvent, setTheme };
 })();
