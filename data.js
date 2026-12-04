@@ -4,9 +4,16 @@
  * Texto conciso y puntual (Alcances + Beneficio) diseñado para acompañarse con narración.
  */
 
+window.TIMELINE_INTRO = {
+  id: "intro",
+  title: "Introducción · Grupo 4",
+  audio: "audio/intro.mp3"
+};
+
 window.TIMELINE_EVENTS = [
   {
     id: "y2000",
+    audio: "audio/y2000.mp3",
     year: "2000–2003",
     shortYear: "2000",
     era: "Conocimiento abierto",
@@ -31,6 +38,7 @@ window.TIMELINE_EVENTS = [
   },
   {
     id: "y2004",
+    audio: "audio/y2004.mp3",
     year: "2004–2006",
     shortYear: "2004",
     era: "Web 2.0 y Multimedia",
@@ -55,6 +63,7 @@ window.TIMELINE_EVENTS = [
   },
   {
     id: "y2007",
+    audio: "audio/y2007.mp3",
     year: "2007–2008",
     shortYear: "2007",
     era: "Revolución móvil",
@@ -79,6 +88,7 @@ window.TIMELINE_EVENTS = [
   },
   {
     id: "y2009",
+    audio: "audio/y2009.mp3",
     year: "2009–2011",
     shortYear: "2010",
     era: "Nube y Big Data",
@@ -103,6 +113,7 @@ window.TIMELINE_EVENTS = [
   },
   {
     id: "y2012",
+    audio: "audio/y2012.mp3",
     year: "2012–2015",
     shortYear: "2013",
     era: "IoT y Economía Digital",
@@ -127,6 +138,7 @@ window.TIMELINE_EVENTS = [
   },
   {
     id: "y2016",
+    audio: "audio/y2016.mp3",
     year: "2016–2019",
     shortYear: "2017",
     era: "Algoritmos, IA y 5G",
@@ -151,6 +163,7 @@ window.TIMELINE_EVENTS = [
   },
   {
     id: "y2020",
+    audio: "audio/y2020.mp3",
     year: "2020–2021",
     shortYear: "2020",
     era: "Hiperdigitalización",
@@ -175,6 +188,7 @@ window.TIMELINE_EVENTS = [
   },
   {
     id: "y2022",
+    audio: "audio/y2022.mp3",
     year: "2022–2023",
     shortYear: "2022",
     era: "IA Generativa",
@@ -199,6 +213,7 @@ window.TIMELINE_EVENTS = [
   },
   {
     id: "y2024",
+    audio: "audio/y2024.mp3",
     year: "2024–Actualidad",
     shortYear: "Hoy",
     era: "Sociedad Digital Inteligente",

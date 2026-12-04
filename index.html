@@ -49,6 +49,55 @@
       <button class="nav-arrow" id="btnNext" aria-label="Siguiente hito" title="Siguiente (→)">›</button>
     </nav>
 
+    <!-- Barra de narración continua -->
+    <section class="audio-bar" id="audioBar" aria-label="Reproductor de narración">
+      <div class="audio-controls-left">
+        <button class="audio-play-btn" id="btnPlayAudio" type="button" aria-label="Reproducir narración" title="Reproducir / Pausar (Espacio)">
+          <span class="audio-play-icon" id="playIcon" aria-hidden="true">▶</span>
+          <span class="audio-play-text" id="playText">Escuchar</span>
+        </button>
+
+        <button class="audio-intro-btn active" id="btnIntroAudio" type="button" title="Reproducir desde la Introducción seguida de 2000–2003">
+          Intro
+        </button>
+      </div>
+
+      <div class="audio-track-area">
+        <div class="audio-track-header">
+          <div class="audio-track-title-wrap">
+            <span class="audio-live-dot" aria-hidden="true"></span>
+            <span class="audio-track-label" id="audioTrackLabel">Introducción · Grupo 4</span>
+            <span class="audio-next-badge" id="audioNextBadge">→ sigue 2000–2003</span>
+          </div>
+          <span class="audio-time" id="audioTime">00:00 / 01:24</span>
+        </div>
+
+        <input
+          type="range"
+          id="audioSeek"
+          class="audio-seek"
+          min="0"
+          max="100"
+          step="0.1"
+          value="0"
+          aria-label="Progreso de la narración"
+        />
+      </div>
+
+      <div class="audio-controls-right">
+        <button class="audio-pill-btn" id="btnAutoAdvance" type="button" aria-pressed="false" title="Avanzar automáticamente al siguiente hito al terminar cada clip">
+          <span class="audio-pill-dot" aria-hidden="true"></span>
+          <span>Auto-avance</span>
+        </button>
+
+        <button class="audio-icon-btn" id="btnMuteAudio" type="button" aria-label="Silenciar narración" title="Silenciar / Activar sonido">
+          <span id="muteIcon" aria-hidden="true">🔊</span>
+        </button>
+      </div>
+
+      <audio id="narrationAudio" preload="metadata"></audio>
+    </section>
+
     <!-- Escenario principal del hito -->
     <section class="stage-grid" aria-live="polite">
       <div class="visual-card">
